@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive DOM Manipulation</title>
+</head>
+<body>
+
+    <h2>Interactive DOM Controls</h2>
+
+    <!-- Input for background color -->
+    <input type="text" id="color-input" placeholder="Enter a color name">
+    <button id="bg-btn">Change Background</button>
+    <br><br>
+
+    <!-- Input for text content -->
+    <input type="text" id="text-input" placeholder="Enter text to update">
+    <button id="text-btn">Update Text</button>
+    <br><br>
+
+    <!-- Div to modify -->
+    <div id="display-box" style="padding: 20px; width: 300px; background: lightgray;">
+        This is the initial text inside the div.
+    </div>
+
+    <script>
+        const div = document.getElementById("display-box");
+        const colorInput = document.getElementById("color-input");
+        const textInput = document.getElementById("text-input");
+        const bgButton = document.getElementById("bg-btn");
+        const textButton = document.getElementById("text-btn");
+
+        // Helper function to check if color is valid
+        function isValidColor(color) {
+            const s = new Option().style;
+            s.color = color;
+            return s.color !== "";
+        }
+
+        // Change Background Color
+        bgButton.addEventListener("click", () => {
+            const color = colorInput.value.trim();
+
+            if (isValidColor(color)) {
+                div.style.backgroundColor = color;
+            } else {
+                alert("Invalid color name!");
+            }
+        });
+
+        // Update Text
+        textButton.addEventListener("click", () => {
+            const text = textInput.value.trim();
+
+            if (text === "") {
+                alert("Please enter some text!");
+            } else {
+                div.textContent = text;
+            }
+        });
+    </script>
+
+</body>
+</html>
